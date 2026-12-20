@@ -1,0 +1,16 @@
+﻿{
+  "name": "Laporan Keuangan Bulanan",
+  "short_name": "Keuangan",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#B6CCF2",
+  "theme_color": "#1D5CE5",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
+
