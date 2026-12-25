@@ -5,7 +5,8 @@ const CORE_ASSETS = [
   './',
   './index_2.html',
   './manifest.json',
-  './1000136779.jpg'
+  './icon-192.png'
+  './icon-512.png'
 ];
 
 // Instalasi Service Worker: pre-cache aset lokal
