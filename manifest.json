@@ -2,7 +2,7 @@
   "name": "Laporan Keuangan Bulanan",
   "short_name": "Keuangan",
   "description": "Aplikasi dashboard laporan keuangan bulanan pribadi dengan mode offline.",
-  "start_url": "./index_2.html",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
