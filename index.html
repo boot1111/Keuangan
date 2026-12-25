@@ -3,7 +3,7 @@
   Design Read: Aplikasi dashboard laporan keuangan bulanan bergaya mobile-first untuk pengguna Indonesia (format Rupiah/Rp dengan angka tabular-nums).
   Dial: ENERGY 1 / RHYTHM 2 / MOTION 2
   Palette Rationale: Latar luar biru langit lembut (#B6CCF2) membingkai layar di desktop; permukaan #F4F8FB dan kartu #FFFFFF menjaga keterbacaan angka; biru utama #1D5CE5 menandai aksi utama dan kartu hero; teks #0F172A dan #475569 memenuhi kontras WCAG AA >= 4,5:1.
-  Layout Rationale: Frame ponsel terpusat (max-width 430px) di desktop dan penuh di ponsel (<= 480px) dengan bottom navigation simetris 5 slot (Beranda, Tagihan, + FAB, Analitik, Target) tanpa tab Profil; Profil & Pengaturan diakses lewat avatar WA di header Beranda.
+  Layout Rationale: Frame ponsel terpusat (max-width 430px) di desktop dan penuh di ponsel (<= 480px) dengan bottom navigation simetris 5 slot (Beranda, Tagihan, + FAB, Analitik, Target) tanpa tab Profil; Profil & Pengaturan diakses lewat avatar di header Beranda.
   Typography Rationale: Inter dengan font-variant-numeric: tabular-nums memastikan kolom nominal Rupiah rapi, sejajar, dan mudah dipindai.
   Radius Rationale: Sudut membulat besar (24px-32px) membingkai hero, shell, dan modal; sedang (16px) untuk kartu daftar; penuh (9999px) untuk pil, chip, dan FAB.
   Elevation Rationale: Bayangan lembut membedakan frame ponsel, kartu informasi, dan FAB tengah dari permukaan tanpa menambah kebisingan visual.
@@ -11,9 +11,10 @@
 -->
 <html lang="id">
 <head>
-<link rel="manifest" href="manifest.json">
+  <link rel="manifest" href="manifest.json" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1D5CE5" />
   <title>Laporan Keuangan Bulanan</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -53,14 +54,12 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Strict hidden rule so overlays/modals/PIN never block clicks */
     .hidden {
       display: none !important;
       pointer-events: none !important;
       visibility: hidden !important;
     }
 
-    /* Outer shell framing (never apply transform/filter here so position: fixed stays anchored) */
     .app-outer {
       min-height: 100dvh;
       display: flex;
@@ -94,7 +93,6 @@
       }
     }
 
-    /* Bottom navigation anchored cleanly (z-index: 30) */
     .bottom-nav-wrap {
       position: fixed;
       left: 50%;
@@ -239,14 +237,12 @@
       height: 24px;
     }
 
-    /* Hide bottom nav cleanly when PIN lock overlay is active */
     body.pin-locked .bottom-nav-wrap {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
 
-    /* Hardened narrow-screen rules (320px - 360px) for Profile & Monthly Budget */
     .profile-actions-grid {
       display: flex;
       flex-wrap: wrap;
@@ -277,7 +273,6 @@
       }
     }
 
-    /* Layering */
     #modalRoot {
       position: fixed;
       inset: 0;
@@ -310,87 +305,11 @@
       padding: 24px;
     }
 
-    /* Splash Screen / Opening Animation */
-    #splashScreen {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      background: linear-gradient(145deg, #1D5CE5 0%, #1749B8 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #FFFFFF;
-      transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1), visibility 420ms ease;
-    }
-
-    #splashScreen.splash-hide {
-      opacity: 0;
-      transform: scale(1.04);
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .splash-logo-wrap {
-      width: 76px;
-      height: 76px;
-      border-radius: 24px;
-      background: rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(8px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.22);
-      animation: splashPopIn 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .splash-text {
-      opacity: 0;
-      transform: translateY(12px);
-      animation: splashFadeUp 520ms cubic-bezier(0.22, 1, 0.36, 1) 180ms forwards;
-    }
-
-    .splash-loader {
-      width: 120px;
-      height: 4px;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.24);
-      overflow: hidden;
-      margin-top: 24px;
-      opacity: 0;
-      animation: splashFadeUp 400ms ease 260ms forwards;
-    }
-
-    .splash-loader-bar {
-      height: 100%;
-      width: 0%;
-      border-radius: 9999px;
-      background: #FFFFFF;
-      animation: splashProgress 1100ms cubic-bezier(0.22, 1, 0.36, 1) 260ms forwards;
-    }
-
-    @keyframes splashPopIn {
-      0% { opacity: 0; transform: scale(0.72) translateY(10px); }
-      70% { opacity: 1; transform: scale(1.05) translateY(-2px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    @keyframes splashFadeUp {
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes splashProgress {
-      0% { width: 0%; }
-      60% { width: 78%; }
-      100% { width: 100%; }
-    }
-
-    /* Interaction & Focus */
     button, a, input, select, textarea {
       font-family: inherit;
     }
 
-    button:not(:disabled), a {
+    button:not(:disabled), a, label[for] {
       cursor: pointer;
     }
 
@@ -408,7 +327,6 @@
       outline-offset: 2px;
     }
 
-    /* MOTION 2 */
     @keyframes tabFadeIn {
       0% { opacity: 0; transform: translateY(6px); }
       100% { opacity: 1; transform: none; }
@@ -487,30 +405,13 @@
   </style>
 </head>
 <body>
-  <!-- Opening Splash Screen -->
-  <div id="splashScreen" aria-hidden="true">
-    <div class="splash-logo-wrap">
-      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"></path>
-        <path d="M16 12h5v4h-5a2 2 0 0 1 0-4z"></path>
-      </svg>
-    </div>
-    <div class="splash-text text-center mt-4 px-6">
-      <h1 class="text-xl font-extrabold tracking-tight">Keuangan Bulanan</h1>
-      <p class="text-xs text-blue-100 mt-1">Mengatur anggaran jadi lebih rapi</p>
-    </div>
-    <div class="splash-loader">
-      <div class="splash-loader-bar"></div>
-    </div>
-  </div>
-
   <div class="app-outer">
     <div class="app-shell">
       <main id="appMain" class="px-4 pt-5 pb-4"></main>
     </div>
   </div>
 
-  <!-- Bottom Navigation (Symmetrical 5 slots: Beranda, Tagihan, +, Analitik, Target; NO Profil tab) -->
+  <!-- Bottom Navigation -->
   <nav class="bottom-nav-wrap" aria-label="Navigasi utama">
     <div class="bottom-nav-bar">
       <button type="button" class="nav-btn" data-nav="dashboard" aria-current="page">
@@ -553,13 +454,9 @@
     </div>
   </nav>
 
-  <!-- Modal Root (starts hidden) -->
   <div id="modalRoot" class="hidden" aria-hidden="true"></div>
-
-  <!-- Toast Root -->
   <div id="toastRoot" role="status" aria-live="polite"></div>
 
-  <!-- PIN 6-Digit Lock Screen (starts hidden; disabled by default) -->
   <div id="pinLockScreen" class="hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Layar kunci PIN 6 digit">
     <div id="pinCard" class="w-full max-w-[340px] bg-white rounded-3xl p-6 shadow-2xl text-center">
       <div class="w-12 h-12 mx-auto rounded-2xl bg-[#EFF4FF] text-[#1D5CE5] flex items-center justify-center mb-3">
@@ -637,7 +534,6 @@
         yearly: 'YEARLY'
       };
 
-      // Starts completely empty (NO sample data)
       function getEmptyData() {
         return {
           profile: {
@@ -661,7 +557,7 @@
             alertTx: true,
             dailyReminder: false,
             dailyTime: '20:00',
-            calendarAlarm: '-P1D' // '-P1D' (H-1) or '-PT1H' (1 jam sebelumnya)
+            calendarAlarm: '-P1D'
           }
         };
       }
@@ -710,8 +606,8 @@
       var data = loadData();
       var state = {
         activeTab: 'dashboard',
-        billsSubTab: 'bills', // 'bills' | 'recurring'
-        billFilter: 'all',    // 'all' | 'unpaid' | 'paid'
+        billsSubTab: 'bills',
+        billFilter: 'all',
         analyticsTab: 'categories',
         searchOpen: false,
         searchQuery: '',
@@ -729,7 +625,7 @@
           state.storageError = true;
           var isQuota = err && (err.name === 'QuotaExceededError' || err.code === 22 || err.code === 1014);
           showToast(isQuota
-            ? 'Penyimpanan penuh (kuota terlampaui). Coba foto berukuran lebih kecil atau hapus data lama.'
+            ? 'Penyimpanan penuh. Coba foto lebih kecil atau hapus data lama.'
             : 'Penyimpanan browser tidak tersedia.');
           return false;
         }
@@ -778,7 +674,7 @@
         var photo = data.profile && data.profile.photo ? data.profile.photo : '';
         var initials = getInitials(data.profile ? data.profile.name : 'Ardiansyah.Whd');
         var imgTag = photo
-          ? '<img src="' + escapeHtml(photo) + '" alt="" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove();" />'
+          ? '<img src="' + escapeHtml(photo) + '" alt="" width="84" height="84" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove();" />'
           : '';
         return (
           '<span class="relative ' + sizeClass + ' rounded-full overflow-hidden flex items-center justify-center shrink-0 bg-[#8B3A7A]">' +
@@ -894,7 +790,6 @@
         }
       }
 
-      // Auto-record due recurring transactions on app load
       function processDueRecurring() {
         var today = todayIso();
         var recordedCount = 0;
@@ -927,7 +822,7 @@
         }
       }
 
-      // ===== iCalendar (.ics) RFC 5545 & Google Calendar Utilities =====
+      // ===== iCalendar (.ics) & Google Calendar Utilities =====
       function icsEscape(str) {
         return String(str || '')
           .replace(/\\/g, '\\\\')
@@ -1021,6 +916,146 @@
           url += '&recur=' + encodeURIComponent('RRULE:FREQ=' + RRULE_MAP[opts.freq]);
         }
         return url;
+      }
+
+      // ===== Backup & Import Helpers (JSON & CSV) =====
+      function exportJsonBackup() {
+        try {
+          var jsonStr = JSON.stringify(data, null, 2);
+          var blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8;' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'backup-keuangan-' + todayIso() + '.json';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('Backup JSON berhasil diunduh.');
+        } catch (err) {
+          showToast('Gagal membuat backup JSON.');
+        }
+      }
+
+      function exportCsv() {
+        var rows = [['ID', 'Tanggal', 'Judul', 'Kategori', 'Jenis', 'Nominal']];
+        for (var i = 0; i < data.transactions.length; i++) {
+          var t = data.transactions[i];
+          rows.push([
+            t.id,
+            t.date,
+            '"' + String(t.title || '').replace(/"/g, '""') + '"',
+            '"' + String(t.category || '').replace(/"/g, '""') + '"',
+            t.type,
+            t.amount
+          ]);
+        }
+        try {
+          var csv = rows.map(function (r) { return r.join(','); }).join('\n');
+          var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'laporan-keuangan-' + todayIso() + '.csv';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('File CSV berhasil diunduh.');
+        } catch (err) {
+          showToast('Gagal mengekspor CSV.');
+        }
+      }
+
+      function mergeById(existingArr, incomingArr) {
+        var seen = {};
+        var out = [];
+        for (var i = 0; i < existingArr.length; i++) {
+          var ex = existingArr[i];
+          if (ex && ex.id) seen[ex.id] = true;
+          out.push(ex);
+        }
+        var added = 0;
+        for (var j = 0; j < incomingArr.length; j++) {
+          var inc = incomingArr[j];
+          if (!inc || typeof inc !== 'object') continue;
+          if (inc.id && seen[inc.id]) continue;
+          if (inc.id) seen[inc.id] = true;
+          out.push(inc);
+          added++;
+        }
+        return { merged: out, added: added };
+      }
+
+      function parseCsvLine(line) {
+        var result = [];
+        var current = '';
+        var inQuotes = false;
+        for (var i = 0; i < line.length; i++) {
+          var ch = line[i];
+          if (ch === '"') {
+            if (inQuotes && line[i + 1] === '"') {
+              current += '"';
+              i++;
+            } else {
+              inQuotes = !inQuotes;
+            }
+          } else if (ch === ',' && !inQuotes) {
+            result.push(current);
+            current = '';
+          } else {
+            current += ch;
+          }
+        }
+        result.push(current);
+        return result;
+      }
+
+      function parseCsvTransactions(text) {
+        var rawLines = String(text || '').replace(/^\uFEFF/, '').split(/\r?\n/).filter(function (l) {
+          return l.trim().length > 0;
+        });
+        if (rawLines.length < 2) return { items: [], skipped: 0, error: 'File CSV kosong atau tidak memiliki baris data.' };
+
+        var headers = parseCsvLine(rawLines[0]).map(function (h) { return h.trim().toLowerCase(); });
+        var idxId = headers.indexOf('id');
+        var idxDate = headers.indexOf('tanggal');
+        var idxTitle = headers.indexOf('judul');
+        var idxCat = headers.indexOf('kategori');
+        var idxType = headers.indexOf('jenis');
+        var idxAmt = headers.indexOf('nominal');
+
+        if (idxTitle === -1 || idxAmt === -1) {
+          return { items: [], skipped: 0, error: 'Header CSV wajib memiliki kolom Judul dan Nominal (format: ID,Tanggal,Judul,Kategori,Jenis,Nominal).' };
+        }
+
+        var items = [];
+        var skipped = 0;
+        for (var i = 1; i < rawLines.length; i++) {
+          var cols = parseCsvLine(rawLines[i]);
+          var title = String(cols[idxTitle] || '').trim();
+          var amount = Number(String(cols[idxAmt] || '').replace(/[^\d.-]/g, ''));
+          if (!title || !Number.isFinite(amount) || amount <= 0) {
+            skipped++;
+            continue;
+          }
+          var rawDate = idxDate !== -1 ? String(cols[idxDate] || '').trim() : todayIso();
+          var validDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? rawDate : todayIso();
+          var rawType = idxType !== -1 ? String(cols[idxType] || '').trim().toLowerCase() : 'pengeluaran';
+          var type = rawType === 'pemasukan' ? 'pemasukan' : 'pengeluaran';
+          var category = idxCat !== -1 && String(cols[idxCat] || '').trim() ? String(cols[idxCat]).trim() : (type === 'pemasukan' ? 'Pemasukan' : 'Lainnya');
+          var idVal = idxId !== -1 && String(cols[idxId] || '').trim() ? String(cols[idxId]).trim() : uid('t_csv');
+
+          items.push({
+            id: idVal,
+            date: validDate,
+            title: title,
+            category: category,
+            type: type,
+            amount: Math.round(amount)
+          });
+        }
+        return { items: items, skipped: skipped, error: '' };
       }
 
       // ===== PIN Security Helpers =====
@@ -1145,6 +1180,114 @@
         }
       }
 
+      function openConfirmModal(title, message, onConfirm) {
+        openModal(
+          '<h2 class="text-lg font-extrabold text-slate-900 mb-2">' + escapeHtml(title) + '</h2>' +
+          '<p class="text-xs text-slate-600 mb-4">' + escapeHtml(message) + '</p>' +
+          '<div class="flex gap-2">' +
+            '<button type="button" id="cancelConfirmBtn" class="min-h-[44px] flex-1 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold">Batal</button>' +
+            '<button type="button" id="acceptConfirmBtn" class="min-h-[44px] flex-1 rounded-xl bg-[#B91C1C] text-white text-xs font-bold">Ya, Hapus</button>' +
+          '</div>'
+        );
+        var cancelBtn = document.getElementById('cancelConfirmBtn');
+        var acceptBtn = document.getElementById('acceptConfirmBtn');
+        if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
+        if (acceptBtn) {
+          acceptBtn.addEventListener('click', function () {
+            closeModal();
+            onConfirm();
+          });
+        }
+      }
+
+      function openJsonImportPreviewModal(parsedRaw) {
+        var incoming = validateData(parsedRaw);
+        openModal(
+          '<div class="flex items-center justify-between mb-3">' +
+            '<h2 class="text-lg font-extrabold text-slate-900">Impor Backup JSON</h2>' +
+            '<button type="button" id="closeModalBtn" class="w-10 h-10 rounded-full bg-slate-100 text-slate-700 font-bold" aria-label="Tutup modal">✕</button>' +
+          '</div>' +
+          '<p class="text-xs text-slate-600 mb-3">Ringkasan isi file backup yang ditemukan:</p>' +
+          '<div class="grid grid-cols-2 gap-2 text-xs mb-4">' +
+            '<div class="p-2.5 rounded-xl bg-[#F4F8FB]"><p class="text-slate-600">Transaksi</p><p class="font-extrabold text-slate-900 tabular-nums">' + incoming.transactions.length + '</p></div>' +
+            '<div class="p-2.5 rounded-xl bg-[#F4F8FB]"><p class="text-slate-600">Tagihan</p><p class="font-extrabold text-slate-900 tabular-nums">' + incoming.bills.length + '</p></div>' +
+            '<div class="p-2.5 rounded-xl bg-[#F4F8FB]"><p class="text-slate-600">Berulang</p><p class="font-extrabold text-slate-900 tabular-nums">' + incoming.recurring.length + '</p></div>' +
+            '<div class="p-2.5 rounded-xl bg-[#F4F8FB]"><p class="text-slate-600">Target</p><p class="font-extrabold text-slate-900 tabular-nums">' + incoming.wishlist.length + '</p></div>' +
+          '</div>' +
+          '<p class="text-[11px] text-slate-600 mb-3"><strong>Gabungkan</strong> akan menambah data baru tanpa duplikat ID. <strong>Timpa Semua</strong> akan mengganti seluruh data saat ini.</p>' +
+          '<div class="flex flex-col gap-2">' +
+            '<button type="button" id="jsonMergeBtn" class="min-h-[44px] w-full rounded-xl bg-[#1D5CE5] text-white text-xs font-bold">Gabungkan dengan Data Saat Ini</button>' +
+            '<button type="button" id="jsonReplaceBtn" class="min-h-[44px] w-full rounded-xl bg-red-50 text-[#B91C1C] text-xs font-bold">Timpa Semua Data</button>' +
+            '<button type="button" id="jsonCancelBtn" class="min-h-[44px] w-full rounded-xl bg-slate-100 text-slate-800 text-xs font-bold">Batal</button>' +
+          '</div>'
+        );
+
+        var close = function () { closeModal(); };
+        var cb = document.getElementById('closeModalBtn');
+        var cancelBtn = document.getElementById('jsonCancelBtn');
+        if (cb) cb.addEventListener('click', close);
+        if (cancelBtn) cancelBtn.addEventListener('click', close);
+
+        var mergeBtn = document.getElementById('jsonMergeBtn');
+        if (mergeBtn) mergeBtn.addEventListener('click', function () {
+          var tRes = mergeById(data.transactions, incoming.transactions);
+          var bRes = mergeById(data.bills, incoming.bills);
+          var rRes = mergeById(data.recurring, incoming.recurring);
+          var wRes = mergeById(data.wishlist, incoming.wishlist);
+          data.transactions = tRes.merged;
+          data.bills = bRes.merged;
+          data.recurring = rRes.merged;
+          data.wishlist = wRes.merged;
+          if (data.budget <= 0 && incoming.budget > 0) data.budget = incoming.budget;
+          saveData();
+          closeModal();
+          render();
+          showToast('Digabung: +' + tRes.added + ' transaksi, +' + bRes.added + ' tagihan, +' + rRes.added + ' berulang, +' + wRes.added + ' target.');
+        });
+
+        var replaceBtn = document.getElementById('jsonReplaceBtn');
+        if (replaceBtn) replaceBtn.addEventListener('click', function () {
+          data = incoming;
+          saveData();
+          closeModal();
+          render();
+          showToast('Seluruh data berhasil dipulihkan dari backup JSON.');
+        });
+      }
+
+      function openCsvImportPreviewModal(parsed) {
+        openModal(
+          '<div class="flex items-center justify-between mb-3">' +
+            '<h2 class="text-lg font-extrabold text-slate-900">Impor CSV Transaksi</h2>' +
+            '<button type="button" id="closeModalBtn" class="w-10 h-10 rounded-full bg-slate-100 text-slate-700 font-bold" aria-label="Tutup modal">✕</button>' +
+          '</div>' +
+          '<div class="p-3 rounded-2xl bg-[#F4F8FB] mb-3 text-xs space-y-1">' +
+            '<p class="text-slate-700">Baris valid siap diimpor: <strong class="text-slate-900 tabular-nums">' + parsed.items.length + '</strong></p>' +
+            (parsed.skipped > 0 ? '<p class="text-[#B45309]">Baris dilewati (tidak valid): <strong class="tabular-nums">' + parsed.skipped + '</strong></p>' : '') +
+          '</div>' +
+          '<p class="text-[11px] text-slate-600 mb-4">Transaksi dengan ID yang sama tidak akan diduplikasi.</p>' +
+          '<div class="flex gap-2">' +
+            '<button type="button" id="csvCancelBtn" class="min-h-[44px] flex-1 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold">Batal</button>' +
+            '<button type="button" id="csvApplyBtn" class="min-h-[44px] flex-1 rounded-xl bg-[#0F766E] text-white text-xs font-bold" ' + (parsed.items.length === 0 ? 'disabled' : '') + '>Impor Sekarang</button>' +
+          '</div>'
+        );
+
+        var cb = document.getElementById('closeModalBtn');
+        var cancelBtn = document.getElementById('csvCancelBtn');
+        if (cb) cb.addEventListener('click', closeModal);
+        if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
+
+        var applyBtn = document.getElementById('csvApplyBtn');
+        if (applyBtn) applyBtn.addEventListener('click', function () {
+          var res = mergeById(data.transactions, parsed.items);
+          data.transactions = res.merged;
+          saveData();
+          closeModal();
+          render();
+          showToast(res.added + ' transaksi baru diimpor dari CSV.');
+        });
+      }
+
       // ===== SVG Chart Builders =====
       function buildRingSvg(pct, size, stroke, color, track) {
         var r = (size - stroke) / 2;
@@ -1206,7 +1349,7 @@
           txHtml =
             '<div class="bg-white rounded-2xl p-6 text-center shadow-sm border border-slate-100">' +
               '<p class="text-sm font-bold text-slate-900">' + (q ? 'Transaksi tidak ditemukan' : 'Belum ada transaksi') + '</p>' +
-              '<p class="text-xs text-slate-600 mt-1">' + (q ? 'Coba kata kunci lain atau bersihkan pencarian.' : 'Mulai catat pemasukan atau pengeluaran pertama Anda.') + '</p>' +
+              '<p class="text-xs text-slate-600 mt-1">' + (q ? 'Coba kata kunci lain atau bersihkan pencarian.' : 'Catat pemasukan atau pengeluaran pertama Anda.') + '</p>' +
               (!q
                 ? '<div class="flex flex-wrap justify-center gap-2 mt-4">' +
                     '<button type="button" id="emptyAddTxBtn" class="min-h-[44px] px-4 rounded-xl bg-[#1D5CE5] text-white text-xs font-bold">+ Tambah Transaksi</button>' +
@@ -1365,7 +1508,7 @@
           var listHtml = filtered.length === 0
             ? '<div class="bg-white rounded-2xl p-6 text-center shadow-sm border border-slate-100">' +
                 '<p class="text-sm font-bold text-slate-900">Belum ada tagihan bulanan</p>' +
-                '<p class="text-xs text-slate-600 mt-1">Tambahkan tagihan rutin Anda agar mudah dipantau dan disinkronkan ke kalender HP.</p>' +
+                '<p class="text-xs text-slate-600 mt-1">Tambahkan tagihan rutin agar mudah dipantau dan disinkronkan ke kalender HP.</p>' +
                 '<div class="flex flex-wrap justify-center gap-2 mt-4">' +
                   '<button type="button" id="emptyAddBillBtn" class="min-h-[44px] px-4 rounded-xl bg-[#1D5CE5] text-white text-xs font-bold">+ Tambah Tagihan</button>' +
                   (state.billFilter !== 'all' ? '<button type="button" id="resetBillFilterBtn" class="min-h-[44px] px-4 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold">Reset Filter</button>' : '') +
@@ -1415,7 +1558,6 @@
             '</div>' +
             '<div class="space-y-3">' + listHtml + '</div>';
         } else {
-          // Recurring Transactions Sub-tab
           var recHtml = data.recurring.length === 0
             ? '<div class="bg-white rounded-2xl p-6 text-center shadow-sm border border-slate-100">' +
                 '<p class="text-sm font-bold text-slate-900">Belum ada transaksi berulang</p>' +
@@ -1528,7 +1670,6 @@
               }).join('') +
             '</div>';
 
-        // Group real transactions by YYYY-MM for trend chart
         var monthMap = {};
         for (var j = 0; j < data.transactions.length; j++) {
           var tx = data.transactions[j];
@@ -1647,7 +1788,6 @@
         var perm = notifSupported ? window.Notification.permission : 'unsupported';
         var permLabel = perm === 'granted' ? 'Diizinkan' : perm === 'denied' ? 'Ditolak' : perm === 'default' ? 'Belum diizinkan' : 'Tidak didukung';
 
-        // Functional status color for Monthly Budget progress bar
         var barColor = totals.rawPct >= 100 ? '#B91C1C' : totals.rawPct >= 80 ? '#B45309' : '#1D5CE5';
         var statusBg = totals.rawPct >= 100 ? 'bg-red-50 text-[#B91C1C]' : totals.rawPct >= 80 ? 'bg-amber-50 text-[#B45309]' : 'bg-[#EFF4FF] text-[#1D5CE5]';
         var statusText = totals.rawPct >= 100 ? 'Melebihi Anggaran' : totals.rawPct >= 80 ? 'Hampir Penuh' : 'Aman';
@@ -1739,7 +1879,7 @@
                   (data.security.pinEnabled ? 'Nonaktifkan' : 'Aktifkan') +
                 '</button>' +
               '</div>' +
-              '<label class="flex items-center justify-between gap-3 py-2.5 border-t border-[#E2E8F0] text-xs font-semibold text-slate-700 min-h-[44px]">' +
+              '<label for="autoLockCheck" class="flex items-center justify-between gap-3 py-2.5 border-t border-[#E2E8F0] text-xs font-semibold text-slate-700 min-h-[44px]">' +
                 '<span>Kunci otomatis saat keluar tab</span>' +
                 '<input id="autoLockCheck" type="checkbox" class="w-5 h-5 accent-[#1D5CE5] shrink-0" ' + (data.security.autoLock ? 'checked' : '') + ' ' + (!data.security.pinEnabled ? 'disabled' : '') + ' />' +
               '</label>' +
@@ -1758,25 +1898,35 @@
                 '<button type="button" id="testNotifBtn" class="min-h-[44px] flex-1 min-w-[116px] rounded-xl bg-[#EFF4FF] text-[#1D5CE5] text-xs font-bold">Tes Notifikasi</button>' +
               '</div>' +
               '<div class="mt-3 space-y-1.5 pt-3 border-t border-[#E2E8F0] text-xs font-semibold text-slate-700">' +
-                '<label class="flex items-center justify-between gap-2 min-h-[44px]"><span>Pengingat kalender (.ics)</span>' +
+                '<label for="prefCalAlarm" class="flex items-center justify-between gap-2 min-h-[44px]"><span>Pengingat kalender (.ics)</span>' +
                   '<select id="prefCalAlarm" class="min-h-[40px] px-2 rounded-lg border border-[#E2E8F0] bg-white">' +
                     '<option value="-P1D" ' + (data.notifPrefs.calendarAlarm === '-P1D' ? 'selected' : '') + '>H-1</option>' +
                     '<option value="-PT1H" ' + (data.notifPrefs.calendarAlarm === '-PT1H' ? 'selected' : '') + '>1 jam sebelum</option>' +
                   '</select>' +
                 '</label>' +
-                '<label class="flex items-center justify-between gap-2 min-h-[40px]"><span>Peringatan anggaran 75%</span><input id="pref75" type="checkbox" class="w-5 h-5 accent-[#1D5CE5] shrink-0" ' + (data.notifPrefs.alert75 ? 'checked' : '') + ' /></label>' +
-                '<label class="flex items-center justify-between gap-2 min-h-[40px]"><span>Peringatan anggaran 100%</span><input id="pref100" type="checkbox" class="w-5 h-5 accent-[#1D5CE5] shrink-0" ' + (data.notifPrefs.alert100 ? 'checked' : '') + ' /></label>' +
-                '<label class="flex items-center justify-between gap-2 min-h-[40px]"><span>Notifikasi transaksi baru</span><input id="prefTx" type="checkbox" class="w-5 h-5 accent-[#1D5CE5] shrink-0" ' + (data.notifPrefs.alertTx ? 'checked' : '') + ' /></label>' +
-                '<label class="flex items-center justify-between gap-2 min-h-[40px]"><span>Pengingat harian (saat tab aktif)</span><input id="prefDaily" type="checkbox" class="w-5 h-5 accent-[#1D5CE5] shrink-0" ' + (data.notifPrefs.dailyReminder ? 'checked' : '') + ' /></label>' +
-                '<label class="flex items-center justify-between gap-2 min-h-[44px]"><span>Jam pengingat harian</span><input id="prefDailyTime" type="time" value="' + escapeHtml(data.notifPrefs.dailyTime) + '" class="min-h-[40px] px-2 rounded-lg border border-[#E2E8F0] tabular-nums" /></label>' +
+                '<label for="pref75" class="flex items-center justify-between gap-2 min-h-[40px]"><span>Peringatan anggaran 75%</span><input id="pref75" type="checkbox" class="w-5 h-5 accent-[#1D5CE5] shrink-0" ' + (data.notifPrefs.alert75 ? 'checked' : '') + ' /></label>' +
+                '<label for="pref100" class="flex items-center justify-between gap-2 min-h-[40px]"><span>Peringatan anggaran 100%</span><input id="pref100" type="checkbox" class="w-5 h-5 accent-[#1D5CE5] shrink-0" ' + (data.notifPrefs.alert100 ? 'checked' : '') + ' /></label>' +
+                '<label for="prefTx" class="flex items-center justify-between gap-2 min-h-[40px]"><span>Notifikasi transaksi baru</span><input id="prefTx" type="checkbox" class="w-5 h-5 accent-[#1D5CE5] shrink-0" ' + (data.notifPrefs.alertTx ? 'checked' : '') + ' /></label>' +
+                '<label for="prefDaily" class="flex items-center justify-between gap-2 min-h-[40px]"><span>Pengingat harian (saat tab aktif)</span><input id="prefDaily" type="checkbox" class="w-5 h-5 accent-[#1D5CE5] shrink-0" ' + (data.notifPrefs.dailyReminder ? 'checked' : '') + ' /></label>' +
+                '<label for="prefDailyTime" class="flex items-center justify-between gap-2 min-h-[44px]"><span>Jam pengingat harian</span><input id="prefDailyTime" type="time" value="' + escapeHtml(data.notifPrefs.dailyTime) + '" class="min-h-[40px] px-2 rounded-lg border border-[#E2E8F0] tabular-nums" /></label>' +
               '</div>' +
             '</section>' +
 
             '<section class="bg-white rounded-2xl p-4 shadow-sm border border-[#E2E8F0]">' +
-              '<h2 class="text-sm font-bold text-slate-900 mb-3 pb-2 border-b border-[#E2E8F0]">Data &amp; Kalender</h2>' +
+              '<h2 class="text-sm font-bold text-slate-900 mb-3 pb-2 border-b border-[#E2E8F0]">Data &amp; Backup</h2>' +
               '<div class="space-y-2">' +
-                '<button type="button" id="exportCsvBtn" class="min-h-[44px] w-full rounded-xl bg-[#0F766E] text-white text-xs font-bold hover:opacity-95">Ekspor Transaksi ke CSV</button>' +
-                '<button type="button" id="clearAllDataBtn" class="min-h-[44px] w-full rounded-xl bg-red-50 text-[#B91C1C] text-xs font-bold hover:bg-red-100">Hapus Semua Data</button>' +
+                '<div class="grid grid-cols-2 gap-2">' +
+                  '<button type="button" id="exportJsonBtn" class="min-h-[44px] px-3 rounded-xl bg-[#1D5CE5] text-white text-xs font-bold hover:bg-[#1749B8]">Backup JSON</button>' +
+                  '<button type="button" id="triggerImportJsonBtn" class="min-h-[44px] px-3 rounded-xl bg-[#EFF4FF] text-[#1D5CE5] text-xs font-bold hover:bg-blue-100">Impor JSON</button>' +
+                  '<input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />' +
+                '</div>' +
+                '<div class="grid grid-cols-2 gap-2">' +
+                  '<button type="button" id="exportCsvBtn" class="min-h-[44px] px-3 rounded-xl bg-[#0F766E] text-white text-xs font-bold hover:opacity-95">Ekspor CSV</button>' +
+                  '<button type="button" id="triggerImportCsvBtn" class="min-h-[44px] px-3 rounded-xl bg-emerald-50 text-[#0F766E] text-xs font-bold hover:bg-emerald-100">Impor CSV</button>' +
+                  '<input id="importCsvInput" type="file" accept=".csv,text/csv" class="hidden" />' +
+                '</div>' +
+                '<p class="text-[11px] text-slate-500 pt-1">Backup JSON menyimpan semua data (transaksi, tagihan, berulang, target, anggaran). Impor CSV membaca kolom: ID, Tanggal, Judul, Kategori, Jenis, Nominal.</p>' +
+                '<button type="button" id="clearAllDataBtn" class="min-h-[44px] w-full rounded-xl bg-red-50 text-[#B91C1C] text-xs font-bold hover:bg-red-100 mt-1">Hapus Semua Data</button>' +
               '</div>' +
             '</section>' +
           '</div>'
@@ -1824,7 +1974,7 @@
             '</div>' +
             (!isEdit
               ? '<div class="p-3 rounded-2xl bg-[#F4F8FB] border border-slate-200 space-y-2.5">' +
-                  '<label class="flex items-center gap-2 text-xs font-bold text-slate-800 cursor-pointer">' +
+                  '<label for="txMakeRec" class="flex items-center gap-2 text-xs font-bold text-slate-800 cursor-pointer">' +
                     '<input id="txMakeRec" type="checkbox" class="w-4 h-4 accent-[#1D5CE5]" />' +
                     '<span>Jadikan transaksi berulang</span>' +
                   '</label>' +
@@ -2056,6 +2206,38 @@
         }
       }
 
+      function openAddSavingModal(wishId) {
+        var wish = data.wishlist.find(function (w) { return w.id === wishId; });
+        if (!wish) return;
+        openModal(
+          '<div class="flex items-center justify-between mb-4">' +
+            '<h2 class="text-lg font-extrabold text-slate-900">Tambah Tabungan</h2>' +
+            '<button type="button" id="closeModalBtn" class="w-10 h-10 rounded-full bg-slate-100 text-slate-700 font-bold" aria-label="Tutup modal">✕</button>' +
+          '</div>' +
+          '<p class="text-xs text-slate-600 mb-3">Target: <strong class="text-slate-900">' + escapeHtml(wish.name) + '</strong></p>' +
+          '<form id="savingForm" class="space-y-3">' +
+            '<label for="savingAmountInput" class="block text-xs font-semibold text-slate-700">Nominal Setoran (Rp)</label>' +
+            '<input id="savingAmountInput" type="number" min="1" required placeholder="250000" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-200 text-sm font-semibold tabular-nums" />' +
+            '<button type="submit" class="w-full min-h-[46px] rounded-xl bg-[#0F766E] text-white text-sm font-bold">Simpan Setoran</button>' +
+          '</form>'
+        );
+        var cb = document.getElementById('closeModalBtn');
+        if (cb) cb.addEventListener('click', closeModal);
+        var form = document.getElementById('savingForm');
+        if (form) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var amt = Number(document.getElementById('savingAmountInput').value) || 0;
+            if (amt <= 0) return;
+            wish.current = (Number(wish.current) || 0) + amt;
+            saveData();
+            closeModal();
+            render();
+            showToast('Tabungan ditambahkan ke ' + wish.name + '.');
+          });
+        }
+      }
+
       function openBudgetModal() {
         openModal(
           '<div class="flex items-center justify-between mb-4">' +
@@ -2183,29 +2365,6 @@
         });
       }
 
-      function exportCsv() {
-        var rows = [['ID', 'Tanggal', 'Judul', 'Kategori', 'Jenis', 'Nominal']];
-        for (var i = 0; i < data.transactions.length; i++) {
-          var t = data.transactions[i];
-          rows.push([t.id, t.date, '"' + String(t.title || '').replace(/"/g, '""') + '"', '"' + String(t.category || '').replace(/"/g, '""') + '"', t.type, t.amount]);
-        }
-        try {
-          var csv = rows.map(function (r) { return r.join(','); }).join('\n');
-          var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-          var url = URL.createObjectURL(blob);
-          var a = document.createElement('a');
-          a.href = url;
-          a.download = 'laporan-keuangan-' + todayIso() + '.csv';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-          showToast('File CSV berhasil diunduh.');
-        } catch (err) {
-          showToast('Gagal mengekspor CSV.');
-        }
-      }
-
       // ===== Event Binding =====
       function bindDynamicEvents() {
         var bind = function (id, evt, fn) {
@@ -2317,10 +2476,12 @@
         document.querySelectorAll('[data-del-tx]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             var id = btn.getAttribute('data-del-tx');
-            data.transactions = data.transactions.filter(function (t) { return t.id !== id; });
-            saveData();
-            render();
-            showToast('Transaksi dihapus.');
+            openConfirmModal('Hapus Transaksi', 'Transaksi ini akan dihapus permanen dari riwayat.', function () {
+              data.transactions = data.transactions.filter(function (t) { return t.id !== id; });
+              saveData();
+              render();
+              showToast('Transaksi dihapus.');
+            });
           });
         });
 
@@ -2365,10 +2526,12 @@
         document.querySelectorAll('[data-del-bill]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             var id = btn.getAttribute('data-del-bill');
-            data.bills = data.bills.filter(function (b) { return b.id !== id; });
-            saveData();
-            render();
-            showToast('Tagihan dihapus.');
+            openConfirmModal('Hapus Tagihan', 'Tagihan ini akan dihapus dari daftar.', function () {
+              data.bills = data.bills.filter(function (b) { return b.id !== id; });
+              saveData();
+              render();
+              showToast('Tagihan dihapus.');
+            });
           });
         });
 
@@ -2415,6 +2578,36 @@
               description: 'Transaksi berulang (' + (FREQ_LABELS[rec.freq] || 'Bulanan') + ') sebesar ' + formatRp(rec.amount),
               freq: rec.freq || 'monthly'
             })]);
+          });
+        });
+
+        document.querySelectorAll('[data-del-rec]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-del-rec');
+            openConfirmModal('Hapus Transaksi Berulang', 'Jadwal berulang ini akan dihapus.', function () {
+              data.recurring = data.recurring.filter(function (r) { return r.id !== id; });
+              saveData();
+              render();
+              showToast('Transaksi berulang dihapus.');
+            });
+          });
+        });
+
+        document.querySelectorAll('[data-add-saving]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openAddSavingModal(btn.getAttribute('data-add-saving'));
+          });
+        });
+
+        document.querySelectorAll('[data-del-wish]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-del-wish');
+            openConfirmModal('Hapus Target', 'Target tabungan ini akan dihapus.', function () {
+              data.wishlist = data.wishlist.filter(function (w) { return w.id !== id; });
+              saveData();
+              render();
+              showToast('Target tabungan dihapus.');
+            });
           });
         });
 
@@ -2515,6 +2708,7 @@
           e.preventDefault();
           data.budget = Math.max(0, Number(document.getElementById('profileBudgetInput').value) || 0);
           saveData();
+          render();
           showToast('Anggaran bulanan disimpan.');
         });
 
@@ -2568,12 +2762,73 @@
         bind('prefDaily', 'change', function (e) { data.notifPrefs.dailyReminder = e.target.checked; saveData(); });
         bind('prefDailyTime', 'change', function (e) { data.notifPrefs.dailyTime = e.target.value; saveData(); });
 
+        bind('exportJsonBtn', 'click', exportJsonBackup);
+        bind('triggerImportJsonBtn', 'click', function () {
+          var fi = document.getElementById('importJsonInput');
+          if (fi) fi.click();
+        });
+        bind('importJsonInput', 'change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            try {
+              var parsed = JSON.parse(String(ev.target.result || ''));
+              if (!parsed || typeof parsed !== 'object') {
+                showToast('Format file backup JSON tidak valid.');
+              } else {
+                openJsonImportPreviewModal(parsed);
+              }
+            } catch (err) {
+              showToast('Gagal membaca file JSON. Pastikan file tidak rusak.');
+            } finally {
+              e.target.value = '';
+            }
+          };
+          reader.onerror = function () {
+            showToast('Gagal membuka file JSON.');
+            e.target.value = '';
+          };
+          reader.readAsText(file);
+        });
+
         bind('exportCsvBtn', 'click', exportCsv);
+        bind('triggerImportCsvBtn', 'click', function () {
+          var fi = document.getElementById('importCsvInput');
+          if (fi) fi.click();
+        });
+        bind('importCsvInput', 'change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            try {
+              var parsed = parseCsvTransactions(String(ev.target.result || ''));
+              if (parsed.error) {
+                showToast(parsed.error);
+              } else {
+                openCsvImportPreviewModal(parsed);
+              }
+            } catch (err) {
+              showToast('Gagal memproses file CSV.');
+            } finally {
+              e.target.value = '';
+            }
+          };
+          reader.onerror = function () {
+            showToast('Gagal membuka file CSV.');
+            e.target.value = '';
+          };
+          reader.readAsText(file);
+        });
+
         bind('clearAllDataBtn', 'click', function () {
-          data = getEmptyData();
-          saveData();
-          render();
-          showToast('Semua data telah dihapus.');
+          openConfirmModal('Hapus Semua Data', 'Seluruh transaksi, tagihan, jadwal berulang, target, dan pengaturan akan dihapus permanen.', function () {
+            data = getEmptyData();
+            saveData();
+            render();
+            showToast('Semua data telah dihapus.');
+          });
         });
       }
 
@@ -2593,7 +2848,6 @@
         bindDynamicEvents();
       }
 
-      // Bind persistent bottom navigation & FAB
       document.querySelectorAll('.nav-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
           state.activeTab = btn.getAttribute('data-nav');
@@ -2605,7 +2859,6 @@
       var fabAddBtn = document.getElementById('fabAddBtn');
       if (fabAddBtn) fabAddBtn.addEventListener('click', function () { openTxModal(null); });
 
-      // Bind PIN keypad
       document.querySelectorAll('.pin-key').forEach(function (btn) {
         btn.addEventListener('click', function () { handlePinDigit(btn.getAttribute('data-pin-digit')); });
       });
@@ -2616,7 +2869,6 @@
       var pinBackBtn = document.getElementById('pinBackBtn');
       if (pinBackBtn) pinBackBtn.addEventListener('click', function () { state.pinBuffer = state.pinBuffer.slice(0, -1); updatePinDots(); });
 
-      // Global keyboard support
       document.addEventListener('keydown', function (e) {
         var pinScreen = document.getElementById('pinLockScreen');
         var isPinVisible = pinScreen && !pinScreen.classList.contains('hidden');
@@ -2634,32 +2886,17 @@
         if (document.hidden && data.security.pinEnabled && data.security.autoLock) showPinLock();
       });
 
-      // Boot sequence: auto-record due recurring transactions, render UI, show PIN only if enabled
       processDueRecurring();
       render();
       if (data.security.pinEnabled && data.security.pinHash) {
         showPinLock();
       }
-
-      // Dismiss Splash Screen smoothly after boot animation
-      var splashEl = document.getElementById('splashScreen');
-      if (splashEl) {
-        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var delay = prefersReduced ? 120 : 1400;
-        var fadeDelay = prefersReduced ? 20 : 450;
-        window.setTimeout(function () {
-          splashEl.classList.add('splash-hide');
-          window.setTimeout(function () {
-            if (splashEl.parentNode) splashEl.parentNode.removeChild(splashEl);
-          }, fadeDelay);
-        }, delay);
-      }
     });
   </script>
-<script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js');
-  }
-</script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(function () { /* ignore in non-SW context */ });
+    }
+  </script>
 </body>
 </html>
