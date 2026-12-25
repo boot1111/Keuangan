@@ -1,4 +1,3 @@
-﻿```html
 <!DOCTYPE html>
 <!--
   Design Read: Aplikasi dashboard laporan keuangan bulanan bergaya mobile-first untuk pengguna Indonesia (format Rupiah/Rp dengan angka tabular-nums).
@@ -311,6 +310,81 @@
       padding: 24px;
     }
 
+    /* Splash Screen / Opening Animation */
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: linear-gradient(145deg, #1D5CE5 0%, #1749B8 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1), visibility 420ms ease;
+    }
+
+    #splashScreen.splash-hide {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-logo-wrap {
+      width: 76px;
+      height: 76px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.22);
+      animation: splashPopIn 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .splash-text {
+      opacity: 0;
+      transform: translateY(12px);
+      animation: splashFadeUp 520ms cubic-bezier(0.22, 1, 0.36, 1) 180ms forwards;
+    }
+
+    .splash-loader {
+      width: 120px;
+      height: 4px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.24);
+      overflow: hidden;
+      margin-top: 24px;
+      opacity: 0;
+      animation: splashFadeUp 400ms ease 260ms forwards;
+    }
+
+    .splash-loader-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      animation: splashProgress 1100ms cubic-bezier(0.22, 1, 0.36, 1) 260ms forwards;
+    }
+
+    @keyframes splashPopIn {
+      0% { opacity: 0; transform: scale(0.72) translateY(10px); }
+      70% { opacity: 1; transform: scale(1.05) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes splashFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes splashProgress {
+      0% { width: 0%; }
+      60% { width: 78%; }
+      100% { width: 100%; }
+    }
+
     /* Interaction & Focus */
     button, a, input, select, textarea {
       font-family: inherit;
@@ -413,6 +487,23 @@
   </style>
 </head>
 <body>
+  <!-- Opening Splash Screen -->
+  <div id="splashScreen" aria-hidden="true">
+    <div class="splash-logo-wrap">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"></path>
+        <path d="M16 12h5v4h-5a2 2 0 0 1 0-4z"></path>
+      </svg>
+    </div>
+    <div class="splash-text text-center mt-4 px-6">
+      <h1 class="text-xl font-extrabold tracking-tight">Keuangan Bulanan</h1>
+      <p class="text-xs text-blue-100 mt-1">Mengatur anggaran jadi lebih rapi</p>
+    </div>
+    <div class="splash-loader">
+      <div class="splash-loader-bar"></div>
+    </div>
+  </div>
+
   <div class="app-outer">
     <div class="app-shell">
       <main id="appMain" class="px-4 pt-5 pb-4"></main>
@@ -2549,6 +2640,20 @@
       if (data.security.pinEnabled && data.security.pinHash) {
         showPinLock();
       }
+
+      // Dismiss Splash Screen smoothly after boot animation
+      var splashEl = document.getElementById('splashScreen');
+      if (splashEl) {
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var delay = prefersReduced ? 120 : 1400;
+        var fadeDelay = prefersReduced ? 20 : 450;
+        window.setTimeout(function () {
+          splashEl.classList.add('splash-hide');
+          window.setTimeout(function () {
+            if (splashEl.parentNode) splashEl.parentNode.removeChild(splashEl);
+          }, fadeDelay);
+        }, delay);
+      }
     });
   </script>
 <script>
@@ -2558,4 +2663,3 @@
 </script>
 </body>
 </html>
-```
