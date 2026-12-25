@@ -3,7 +3,7 @@ const CACHE_NAME = 'keuangan-bulanan-v1';
 // Aset inti lokal yang wajib disimpan saat instalasi
 const CORE_ASSETS = [
   './',
-  './index_2.html',
+  './index.html',
   './manifest.json',
   './icon-192.png'
   './icon-512.png'
